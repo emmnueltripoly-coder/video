@@ -1,0 +1,431 @@
+/* =================================================================
+   Enviexpress — Induction Deck stylesheet
+   Canvas: 1920×1080. Built on the design-system tokens (styles.css).
+   Markup is intentionally flat: every animatable element is its own
+   well-named node so motion tools (Hyperframes) can target them.
+   ================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+deck-stage:not(:defined) { visibility: hidden; }
+deck-stage { background: #0a0e1c; }
+
+section {
+  font-family: var(--font-body);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+/* ---------- Shared slide frame ---------- */
+.slide {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--slide-margin);
+  background: var(--bg-page);
+}
+.slide--pad-tight { padding: 96px 120px; }
+
+/* ---------- Typography helpers ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--se-cyan);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--se-cyan);
+}
+.eyebrow--ink { color: var(--se-blue); }
+.eyebrow--ink::before { background: var(--se-blue); }
+
+.slide-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  color: var(--text-heading);
+  margin: 0;
+  text-wrap: balance;
+}
+.slide-subtitle {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  color: var(--text-heading);
+  margin: 0;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-normal);
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 26ch;
+  text-wrap: pretty;
+}
+.body-text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--text-body);
+  margin: 0;
+  text-wrap: pretty;
+}
+.t-accent { color: var(--se-cyan); }
+.t-blue { color: var(--se-blue); }
+
+/* ---------- Header block on content slides ---------- */
+.slide-header { display: flex; flex-direction: column; gap: 20px; }
+.slide-header .slide-title { margin-top: 8px; }
+.title-rule {
+  width: 96px; height: 6px; border-radius: 3px;
+  background: var(--grad-band);
+  margin-top: 6px;
+}
+
+/* ---------- Footer bar (shared chrome) ---------- */
+.footer-bar {
+  position: absolute;
+  left: var(--slide-margin);
+  right: var(--slide-margin);
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+}
+.footer-bar img { height: 42px; width: auto; display: block; }
+.footer-meta {
+  display: flex; align-items: center; gap: 18px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.footer-bar--light .footer-meta { color: rgba(255,255,255,0.7); }
+.page-num {
+  font-variant-numeric: tabular-nums;
+  color: var(--se-blue);
+}
+.footer-bar--light .page-num { color: var(--se-cyan); }
+.footer-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+
+/* =================================================================
+   COVER
+   ================================================================= */
+.slide--cover {
+  background: var(--grad-hero);
+  color: var(--text-on-blue);
+  justify-content: center;
+  padding: var(--slide-margin) 140px;
+}
+.cover-logo {
+  display: block;
+  height: 120px;
+  width: auto;
+  max-width: 400px;
+  object-fit: contain;
+  object-position: left center;
+  align-self: flex-start;
+  margin-bottom: 56px;
+}
+.cover-kicker {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 24px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--se-cyan-300);
+  margin: 0 0 22px;
+}
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: var(--fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 0;
+  max-width: 18ch;
+}
+.cover-sub {
+  font-size: 30px;
+  line-height: var(--lh-snug);
+  color: rgba(255,255,255,0.82);
+  margin: 36px 0 0;
+  max-width: 40ch;
+}
+.cover-tag {
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-top: 64px;
+  padding: 16px 28px;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: var(--r-pill);
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: #fff;
+  backdrop-filter: blur(2px);
+}
+.cover-tag svg { width: 22px; height: 22px; }
+
+/* =================================================================
+   SECTION DIVIDER
+   ================================================================= */
+.slide--section {
+  background: var(--grad-hero);
+  color: var(--text-on-blue);
+  justify-content: center;
+}
+.section-index {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 280px;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: rgba(255,255,255,0.10);
+  position: absolute;
+  top: 60px;
+  right: 120px;
+  pointer-events: none;
+}
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 22px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--se-cyan-300);
+  margin: 0 0 28px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 96px;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 22ch;
+}
+.section-desc {
+  font-size: 28px;
+  line-height: var(--lh-normal);
+  color: rgba(255,255,255,0.78);
+  margin: 36px 0 0;
+  max-width: 50ch;
+}
+.section-band {
+  width: 120px; height: 8px; border-radius: 4px;
+  background: var(--se-cyan);
+  margin-bottom: 40px;
+}
+
+/* =================================================================
+   CARDS & GRIDS
+   ================================================================= */
+.grid { display: grid; gap: 28px; }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-lg);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--sh-sm);
+}
+.card--accent { border-top: var(--bw-accent) solid var(--se-cyan); }
+.card__icon {
+  width: 72px; height: 72px;
+  border-radius: var(--r-md);
+  display: grid; place-items: center;
+  background: var(--se-surface-2);
+  color: var(--se-blue);
+  flex: none;
+}
+.card__icon svg { width: 36px; height: 36px; stroke-width: 2; }
+.card__icon--solid { background: var(--grad-ring); color: #fff; }
+.card__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 28px;
+  line-height: var(--lh-snug);
+  color: var(--text-heading);
+  margin: 0;
+}
+.card__body {
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Row card (icon left, text right) */
+.rowcard { flex-direction: row; align-items: flex-start; gap: 26px; padding: 32px 36px; }
+.rowcard .card__title { font-size: 26px; }
+
+/* =================================================================
+   STATS
+   ================================================================= */
+.stat-row { display: flex; gap: 40px; align-items: stretch; }
+.stat {
+  flex: 1;
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-lg);
+  padding: 48px 44px;
+  box-shadow: var(--sh-sm);
+}
+.stat__num {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 132px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--se-blue);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.stat__num small { font-size: 56px; vertical-align: 18px; color: var(--se-cyan); }
+.stat__label {
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  margin: 14px 0 0;
+}
+.stat--blue { background: var(--grad-hero); border: none; color: #fff; box-shadow: var(--sh-blue); }
+.stat--blue .stat__num { color: #fff; }
+.stat--blue .stat__num small { color: var(--se-cyan-300); }
+.stat--blue .stat__label { color: rgba(255,255,255,0.82); }
+
+/* =================================================================
+   VALUE CHIPS
+   ================================================================= */
+.value {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--r-md);
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--sh-sm);
+  border-left: var(--bw-accent) solid var(--se-cyan);
+}
+.value__name {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: 30px;
+  color: var(--se-blue);
+  margin: 0;
+}
+.value__desc { font-size: 19px; line-height: 1.45; color: var(--text-muted); margin: 0; }
+
+/* =================================================================
+   LIST (numbered / checked)
+   ================================================================= */
+.checklist { display: flex; flex-direction: column; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 20px;
+  font-size: 25px; line-height: 1.4; color: var(--text-body);
+}
+.checklist li .tick {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--se-surface-2); color: var(--se-blue);
+  display: grid; place-items: center; margin-top: 2px;
+}
+.checklist li .tick svg { width: 22px; height: 22px; stroke-width: 2.5; }
+.checklist--onblue li { color: rgba(255,255,255,0.92); }
+.checklist--onblue li .tick { background: rgba(255,255,255,0.14); color: var(--se-cyan-300); }
+
+/* Pill tag */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 20px; border-radius: var(--r-pill);
+  background: var(--se-surface-2); color: var(--se-blue);
+  font-family: var(--font-display); font-weight: var(--fw-semibold);
+  font-size: 20px;
+}
+
+/* =================================================================
+   MEDIA / SPLIT LAYOUTS
+   ================================================================= */
+.split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 80px; align-items: center; flex: 1; }
+.split--media-left { grid-template-columns: 0.95fr 1.05fr; }
+.media {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--se-surface-2);
+  box-shadow: var(--sh-lg);
+}
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media--photo { aspect-ratio: 4/5; max-height: 760px; }
+.illus-wrap { display: grid; place-items: center; }
+.illus-wrap img { width: 100%; height: auto; max-height: 720px; object-fit: contain; }
+
+/* =================================================================
+   DECORATION
+   ================================================================= */
+.deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.10);
+  pointer-events: none;
+}
+.deco-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,168,232,0.35) 0%, rgba(0,168,232,0) 70%);
+  pointer-events: none;
+  filter: blur(8px);
+}
+.corner-cut {
+  position: absolute; top: 0; right: 0; width: 0; height: 0;
+  border-style: solid; border-width: 0 220px 220px 0;
+  border-color: transparent var(--se-cyan) transparent transparent;
+  opacity: 0.08;
+}
+
+/* =================================================================
+   ENTRANCE ANIMATIONS
+   Base = visible end-state; animate FROM hidden only when active.
+   ================================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  [data-deck-active] .anim {
+    animation: se-rise 0.62s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  [data-deck-active] .anim-fade {
+    animation: se-fade 0.7s ease both;
+    animation-delay: var(--d, 0s);
+  }
+}
+@keyframes se-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes se-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
